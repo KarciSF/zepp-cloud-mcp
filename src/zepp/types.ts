@@ -43,8 +43,13 @@ export interface MetricPoint {
 
 export interface RecoveryDay {
   date: string;
+  /** mean of the night's samples, filed under the wake-up date */
   hrv_sdnn_ms?: number;
   hrv_rmssd_ms?: number;
+  /** Zepp's own overnight figures, from the readiness event */
+  sleep_hrv_ms?: number;
+  hrv_baseline_ms?: number;
+  sleep_rhr_bpm?: number;
   readiness_score?: number;
   stress_avg?: number;
   spo2_avg_pct?: number;
