@@ -90,11 +90,11 @@ export function buildRecoveryDays(input: RecoveryInputs, tz: string, from: strin
     newest.set(date, stamp);
     const d = day(date);
     d.readiness = within(firstValue(value, ["rdnsScore", "readiness"]), 0, 100);
-    d.sleep_hrv = within(value.sleepHRV, 1, 400);
+    d.sleep_hrv = within(value.sleepHRV, 1, 254); // 255 = unavailable
     d.sleep_rhr = within(value.sleepRHR, 25, 200);
     d.hrv_score = within(value.hrvScore, 0, 100);
     d.rhr_score = within(value.rhrScore, 0, 100);
-    d.hrv_baseline = within(value.hrvBaseline, 1, 400);
+    d.hrv_baseline = within(value.hrvBaseline, 1, 254);
     d.rhr_baseline = within(value.rhrBaseline, 25, 200);
   }
 

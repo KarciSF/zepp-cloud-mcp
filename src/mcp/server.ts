@@ -67,7 +67,7 @@ export function createZeppMcpServer(services: Services, extras: ZeppMcpExtras = 
   }, async ({ start_date, end_date }) => safe(services, () => services.getHeartRate(range(services, start_date, end_date))));
 
   server.registerTool("get_recovery", {
-    description: "Get available HRV, readiness, stress, SpO2 and respiratory-rate recovery metrics for an inclusive date range. Ranges up to 366 days are supported; longer-than-31-day ranges are fetched in several upstream requests and merged, so they take a few seconds.", inputSchema: z.object(rangeShape), annotations
+    description: "Get available HRV, readiness, stress, SpO2 and respiratory-rate recovery metrics for an inclusive date range. hrv_rmssd_ms and hrv_sdnn_ms are the mean of the night's samples, filed under the wake-up date; sleep_hrv_ms is Zepp's own overnight HRV and hrv_baseline_ms its baseline. Ranges up to 366 days are supported; longer-than-31-day ranges are fetched in several upstream requests and merged, so they take a few seconds.", inputSchema: z.object(rangeShape), annotations
   }, async ({ start_date, end_date }) => safe(services, () => services.getRecovery(range(services, start_date, end_date))));
 
   server.registerTool("get_training_status", {

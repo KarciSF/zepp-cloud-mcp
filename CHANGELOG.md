@@ -9,7 +9,12 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - README rewrite with screenshots, configuration reference, deploy guides and tools table.
 - `npm start` script for the Node server.
 
+### Fixed
+- `get_recovery` reports one HRV value per night: `hrv_rmssd_ms` and `hrv_sdnn_ms` are now the mean of the night's samples under the wake-up date. They used to be the last sample of the calendar day.
+- Cloudflare Worker: every Zepp request failed with `upstream_error` because the native `fetch` was invoked as a method of `ZeppClient`, which workerd rejects with "Illegal invocation". The client now calls it with the global receiver.
+
 ### Changed
+- `get_recovery` also returns `sleep_hrv_ms`, `hrv_baseline_ms` and `sleep_rhr_bpm`, Zepp's own overnight figures from the readiness event.
 - `tsconfig.json` loads the `cloudflare:test` types and skips library type checks, so `tsc --noEmit` is clean.
 
 ## [0.1.0] - 2026-10-21
